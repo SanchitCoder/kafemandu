@@ -55,19 +55,26 @@ async function dismissBanner(page) {
   await page.evaluate(() => localStorage.setItem("kafemandu:consent:v1", "essential"));
 }
 
-for (const w of widths) {
+// One fresh Chrome per page+width (reusing a browser crashed intermittently on macOS), with one retry.
+async function shootPage(p, w) {
   const browser = await launch();
-  const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 812 : 900 }, deviceScaleFactor: 1 });
-  const page = await ctx.newPage();
-  await page.goto(base, { waitUntil: "domcontentloaded" });
-  await dismissBanner(page);
-  for (const p of pages.filter((p) => !only.length || only.includes(p))) {
+  try {
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 812 : 900 }, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await dismissBanner(page);
     await page.goto(base + p, { waitUntil: "networkidle" });
     await prime(page);
     await captureFull(page, path.join(out, `${slug(p)}-${w}.png`));
-    console.log("shot", slug(p), w);
+  } finally { await browser.close().catch(() => {}); }
+}
+for (const w of widths) {
+  for (const p of pages.filter((p) => !only.length || only.includes(p))) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try { await shootPage(p, w); console.log("shot", slug(p), w); break; }
+      catch (e) { console.log("retry", slug(p), w, attempt, String(e.message).split("\n")[0]); if (attempt === 3) process.exitCode = 1; }
+    }
   }
-  await browser.close();
 }
 
 // Hero in each time state (viewport only: what a visitor sees first)

@@ -29,7 +29,7 @@ export function CareerForm({ roles, defaultRole }: { roles: Pick<Job, "id" | "ti
       <ErrorSummary ref={bindSummary} errors={errors} labels={labels} />
       <Honeypot />
       <SelectField label="Role" name="roleId" required value={role} onChange={(e) => setRole(e.target.value)} options={options} error={errors.roleId} />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="Your name" name="name" required autoComplete="name" error={errors.name} />
         <TextField label="Phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={errors.phone} />
       </div>

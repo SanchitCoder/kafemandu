@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { site } from "@/content/site";
 
-export const runtime = "edge";
 
 /** Branded Open Graph image: /og?title=… (maroon field, cream wordmark, arch + plate mark). */
 export function GET(req: NextRequest) {

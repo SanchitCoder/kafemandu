@@ -82,7 +82,7 @@ export function ReservationForm() {
         onChange={(v) => setCity(v as OutletSlug)}
       />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField
           label="Date" name="date" type="date" required value={date} onChange={(e) => setDate(e.target.value)}
           min={bounds.min || undefined} max={bounds.max || undefined} error={errors.date || (closedThatDay ? "We are closed that day. Please choose another." : undefined)}
@@ -102,7 +102,7 @@ export function ReservationForm() {
         className="sm:max-w-xs"
       />
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="Your name" name="name" required autoComplete="name" error={errors.name} />
         <TextField label="Phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={errors.phone} hint="We may call or WhatsApp to confirm." />
       </div>

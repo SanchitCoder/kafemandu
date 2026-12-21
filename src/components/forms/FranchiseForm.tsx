@@ -32,16 +32,16 @@ export function FranchiseForm() {
     <form ref={bindForm} onSubmit={form.onSubmit} noValidate className="relative space-y-7" aria-label="Franchise enquiry" id="enquire">
       <ErrorSummary ref={bindSummary} errors={errors} labels={labels} />
       <Honeypot />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="Your name" name="name" required autoComplete="name" error={errors.name} />
         <TextField label="Phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={errors.phone} />
       </div>
       <TextField label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={errors.email} />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="City or region you would like to open in" name="location" required error={errors.location} />
         <TextField label="Your current profession or business" name="profession" required error={errors.profession} />
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <SelectField label="Investment range" name="investment" required error={errors.investment} placeholder="Choose" defaultValue="" options={franchisePage.investmentRanges} />
         <SelectField label="When would you like to start?" name="timeline" required error={errors.timeline} placeholder="Choose" defaultValue="" options={franchisePage.timelines} />
       </div>

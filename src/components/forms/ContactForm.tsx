@@ -16,11 +16,11 @@ export function ContactForm() {
     <form ref={bindForm} onSubmit={form.onSubmit} noValidate className="relative space-y-7" aria-label="Contact us">
       <ErrorSummary ref={bindSummary} errors={errors} labels={labels} />
       <Honeypot />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <SelectField label="What is this about?" name="topic" required placeholder="Choose" defaultValue="" options={contactPage.topics} error={errors.topic} />
         <SelectField label="Which outlet?" name="outlet" placeholder="Either / not sure" defaultValue="" options={outletList.map((o) => ({ value: o.slug, label: o.city }))} error={errors.outlet} />
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="Your name" name="name" required autoComplete="name" error={errors.name} />
         <TextField label="Phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" error={errors.phone} />
       </div>

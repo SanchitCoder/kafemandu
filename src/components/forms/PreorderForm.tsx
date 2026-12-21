@@ -54,7 +54,7 @@ export function PreorderForm({ productId, unitPrice, providers }: { productId: s
     <form onSubmit={onSubmit} noValidate className="relative space-y-6" aria-label="Pre-order">
       <ErrorSummary errors={errors} labels={{ name: "Name", email: "Email", phone: "Phone" }} />
       <Honeypot />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <SelectField label="Quantity" name="quantity" required value={String(qty)} onChange={(e) => setQty(Number(e.target.value))} options={Array.from({ length: 10 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))} />
         {providers.length > 1 ? (
           <SelectField label="Pay with" name="provider" required value={provider} onChange={(e) => setProvider(e.target.value)} options={providers.map((p) => ({ value: p.id, label: p.label }))} />
@@ -63,7 +63,7 @@ export function PreorderForm({ productId, unitPrice, providers }: { productId: s
         )}
       </div>
       <TextField label="Your name" name="name" required autoComplete="name" error={errors.name} />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid items-end gap-6 sm:grid-cols-2">
         <TextField label="Email" name="email" type="email" required autoComplete="email" error={errors.email} />
         <TextField label="Phone" name="phone" type="tel" required autoComplete="tel" error={errors.phone} />
       </div>
