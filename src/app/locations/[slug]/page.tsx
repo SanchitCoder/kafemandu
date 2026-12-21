@@ -40,7 +40,7 @@ export default async function OutletPage({ params }: { params: Promise<{ slug: s
       <section className="relative isolate overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 -z-10">
           <Photo name={outlet.images.hero} fill sizes="100vw" priority />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/35" />
         </div>
         <div className="container-page flex min-h-[26rem] flex-col justify-end pb-14 pt-32 lg:min-h-[34rem]">
           <p className="eyebrow !text-candle">Location</p>

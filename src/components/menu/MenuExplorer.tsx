@@ -41,6 +41,13 @@ export function MenuExplorer({ items, plates }: { items: MenuMeta[]; plates: Rec
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the URL hash after mount (SSR has none)
     if (menuCategories.some((c) => c.id === h)) setActive(h);
     track("menu_view", { category: menuCategories.some((c) => c.id === h) ? h : "drinks" });
+    // Links such as /menu#dinner clicked while already on the menu page.
+    const onHash = () => {
+      const id = window.location.hash.slice(1) as MenuCategoryId;
+      if (menuCategories.some((c) => c.id === id)) setActive(id);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   const visible = useMemo(() => {
@@ -109,6 +116,7 @@ export function MenuExplorer({ items, plates }: { items: MenuMeta[]; plates: Rec
           const on = c.id === active;
           return (
             <div key={c.id} role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} hidden={!on} tabIndex={0} className={cn(on && "panel-in")}>
+              <h2 className="sr-only">{c.label}</h2>
               <p className="mb-10 max-w-2xl text-xl text-fg-muted">{c.intro}</p>
               <ul className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {items.filter((m) => m.category === c.id).map((m) => (

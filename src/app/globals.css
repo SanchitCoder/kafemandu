@@ -271,6 +271,9 @@
   .steam-line {
     display: none;
   }
+  .hero-drift {
+    animation: none !important;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
