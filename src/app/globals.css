@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   KAFEMANDU design tokens — see DESIGN_PLAN.md §3 for contrast ratios.
+   Brand: #7f0d15, #ffffff, #000000.  Derived: warm neutrals + maroon shade.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-maroon: #7f0d15;
+  --color-maroon-deep: #560a10;
+  --color-cream: #f6efe3;
+  --color-stone: #e7dccb;
+  --color-ink: #1b1411;
+  --color-umber: #5a473d;
+  --color-candle: #ebd2a8;
+
+  --ease-quiet: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --container-page: 82rem;
+}
+
+/* Fonts come from next/font CSS variables set on <html>. */
+@theme inline {
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-source), "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Semantic, day-aware colours (resolved at runtime from the variables below). */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-focus: var(--focus);
+}
+
+/* ── Day themes ───────────────────────────────────────────────────────────── */
+:root,
+[data-day="morning"] {
+  --surface: #f6efe3; /* cream */
+  --surface-2: #ffffff;
+  --fg: #1b1411; /* ink */
+  --fg-muted: #5a473d; /* umber */
+  --accent: #7f0d15; /* maroon */
+  --on-accent: #ffffff;
+  --line: rgb(27 20 17 / 0.2);
+  --focus: #7f0d15;
+}
+[data-day="afternoon"] {
+  --surface: #f6efe3;
+  --surface-2: #e7dccb; /* stone */
+}
+[data-day="evening"],
+.theme-dark {
+  --surface: #1b1411; /* ink */
+  --surface-2: #560a10; /* maroon-deep */
+  --fg: #f6efe3;
+  --fg-muted: #ebd2a8; /* candle — maroon is never text on dark */
+  --accent: #ebd2a8;
+  --on-accent: #1b1411;
+  --line: rgb(246 239 227 / 0.28);
+  --focus: #ebd2a8;
+}
+.theme-maroon {
+  --surface: #7f0d15;
+  --surface-2: #560a10;
+  --fg: #ffffff;
+  --fg-muted: #f6efe3;
+  --accent: #ebd2a8;
+  --on-accent: #1b1411;
+  --line: rgb(255 255 255 / 0.35);
+  --focus: #ffffff;
+}
+.theme-stone {
+  --surface: #e7dccb;
+  --surface-2: #f6efe3;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-size: 100%;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px base */
+    line-height: 1.65;
+    color: var(--fg);
+    background: var(--surface);
+    font-variant-numeric: lining-nums;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 60;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    font-weight: 400;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  .price,
+  .tabular {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* ── Natural texture: Nepali lokta-paper grain, kept ≤ 4 % opacity ─────────── */
+.paper {
+  position: relative;
+  isolation: isolate;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.theme-dark.paper::before,
+[data-day="evening"].paper::before {
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── Layout helpers ───────────────────────────────────────────────────────── */
+.container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Fluid display sizes (Fraunces). */
+.text-display-xl {
+  font-size: clamp(2.75rem, 1.6rem + 5.6vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.text-display-lg {
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+}
+.text-display-md {
+  font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  line-height: 1.1;
+}
+
+/* Hairline rule with a tiny round "plate" at the centre — section ornament. */
+.rule-plate {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--line);
+}
+.rule-plate::before,
+.rule-plate::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+}
+.rule-plate > span {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+/* ── Steam (morning): transform + opacity only ────────────────────────────── */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(14px) scaleX(0.9);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-26px) scaleX(1.12);
+    opacity: 0;
+  }
+}
+.steam-line {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: steam-rise 4.2s var(--ease-quiet) infinite;
+  opacity: 0;
+}
+.steam-line:nth-child(2) {
+  animation-delay: 1.3s;
+}
+.steam-line:nth-child(3) {
+  animation-delay: 2.5s;
+}
+
+/* Slow ~3 % drift for the hero photograph (transform only). */
+@keyframes hero-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.03) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+.hero-drift {
+  animation: hero-drift 22s var(--ease-quiet) infinite alternate;
+  will-change: transform;
+}
+
+/* Reveal fallback for no-JS: content is visible by default. Motion sets initial state client-side. */
+
+/* Scrollbar-free horizontal scroller for filter chips / gallery on touch. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Reduced motion: no drift, steam, smooth scroll or transitions ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .steam-line {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Print: a clean page for the menu / reservation confirmation. */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

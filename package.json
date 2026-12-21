@@ -1,0 +1,44 @@
+{
+  "name": "kafemandu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KAFEMANDU — all-day café and Pan-Asian restaurant, Kathmandu & Pokhara",
+  "scripts": {
+    "dev": "next dev",
+    "check:content": "node scripts/check-sample-content.mjs",
+    "build": "node scripts/check-sample-content.mjs && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "images:verify": "node scripts/verify-images.mjs",
+    "audit:a11y": "node scripts/audit-axe.mjs",
+    "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
