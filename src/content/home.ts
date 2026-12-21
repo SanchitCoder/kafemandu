@@ -15,14 +15,14 @@ export const heroParts: Record<
   },
   afternoon: {
     eyebrow: "Afternoon · Pan-Asian lunch",
-    title: "A lunch worth lingering over.",
+    title: "A long, easy lunch.",
     body: "Pan-Asian small plates, brought to the table as they are ready. Try more, share more.",
     image: "hero-afternoon",
     note: "Pan-Asian lunch",
   },
   evening: {
     eyebrow: "Evening · Pan-Asian dinner",
-    title: "Dinner, one small plate at a time.",
+    title: "Dinner, one plate at a time.",
     body: "A calm table for every generation: colleagues, families, grandparents. Pan-Asian plates sized for sharing.",
     image: "hero-evening",
     note: "Pan-Asian dinner",

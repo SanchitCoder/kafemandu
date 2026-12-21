@@ -137,6 +137,7 @@
 }
 
 /* ── Natural texture: Nepali lokta-paper grain, kept ≤ 4 % opacity ─────────── */
+@layer components {
 .paper {
   position: relative;
   isolation: isolate;
@@ -155,6 +156,7 @@
 [data-day="evening"].paper::before {
   mix-blend-mode: screen;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 }
 
 /* ── Layout helpers ───────────────────────────────────────────────────────── */
@@ -274,6 +276,216 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+@layer components {
+  .btn {
+    --btn-bg: #7f0d15;
+    --btn-fg: #ffffff;
+    --btn-border: #7f0d15;
+    --btn-hover: #560a10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem; /* 48px (≥44 target) */
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--btn-border);
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s var(--ease-quiet), color 0.25s var(--ease-quiet), border-color 0.25s var(--ease-quiet);
+  }
+  .btn:hover {
+    --btn-bg: var(--btn-hover);
+    --btn-border: var(--btn-hover);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0.85rem 2rem;
+    font-size: 1.125rem;
+  }
+  .btn-secondary {
+    --btn-bg: transparent;
+    --btn-fg: var(--fg);
+    --btn-border: var(--fg);
+  }
+  .btn-secondary:hover {
+    --btn-bg: var(--fg);
+    --btn-fg: var(--surface);
+    --btn-border: var(--fg);
+  }
+  .btn-light {
+    --btn-bg: #f6efe3;
+    --btn-fg: #1b1411;
+    --btn-border: #f6efe3;
+    --btn-hover: #ffffff;
+  }
+  /* On dark surfaces the maroon fill gets a candle ring so its edge is always visible. */
+  .theme-dark .btn:not(.btn-secondary):not(.btn-light),
+  [data-day="evening"] .btn:not(.btn-secondary):not(.btn-light) {
+    --btn-border: #ebd2a8;
+  }
+  .theme-dark .btn:not(.btn-secondary):not(.btn-light):hover,
+  [data-day="evening"] .btn:not(.btn-secondary):not(.btn-light):hover {
+    --btn-border: #ebd2a8;
+  }
+  .theme-maroon .btn:not(.btn-secondary):not(.btn-light) {
+    --btn-bg: #f6efe3;
+    --btn-fg: #1b1411;
+    --btn-border: #f6efe3;
+    --btn-hover: #ffffff;
+  }
+  .theme-maroon .btn-secondary {
+    --btn-fg: #ffffff;
+    --btn-border: #ffffff;
+  }
+  .theme-maroon .btn-secondary:hover {
+    --btn-bg: #ffffff;
+    --btn-fg: #7f0d15;
+  }
+
+  /* Contact dock: outlined on the mobile action bar, solid maroon floating pill on desktop. */
+  .btn-dock {
+    --btn-bg: #f6efe3;
+    --btn-fg: #7f0d15;
+    --btn-border: #7f0d15;
+    --btn-hover: #e7dccb;
+  }
+  .btn-dock:hover {
+    --btn-border: #7f0d15;
+  }
+  @media (min-width: 1024px) {
+    .btn-dock {
+      --btn-bg: #7f0d15;
+      --btn-fg: #ffffff;
+      --btn-hover: #560a10;
+      box-shadow: 0 10px 30px -8px rgb(86 10 16 / 0.55);
+    }
+    .btn-dock:hover {
+      --btn-border: #560a10;
+    }
+  }
+
+  .link-underline {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link-underline:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .eyebrow {
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+}
+
+/* ── Reveal on scroll (CSS only; see components/ui/Reveal) ────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.6s var(--ease-quiet), transform 0.6s var(--ease-quiet);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Menu tab panel swap */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-in {
+  animation: panel-in 0.45s var(--ease-quiet) both;
+}
+
+/* Small plates lift on hover (transform only) */
+.plate-lift {
+  transition: transform 0.35s var(--ease-quiet), box-shadow 0.35s var(--ease-quiet);
+}
+@media (hover: hover) {
+  .plate-lift:hover {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Day story: pinned (desktop, motion OK) vs stacked (mobile / reduced motion) */
+.story-pinned {
+  display: none;
+}
+.story-stacked {
+  display: block;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .story-pinned {
+    display: block;
+  }
+  .story-stacked {
+    display: none;
+  }
+}
+
+/* Mobile nav dialog (native <dialog>) */
+dialog.nav-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #560a10;
+  color: #f6efe3;
+  opacity: 0;
+  transform: translate3d(0, -12px, 0);
+  transition: opacity 0.35s var(--ease-quiet), transform 0.35s var(--ease-quiet), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+dialog.nav-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.nav-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+}
+dialog.nav-dialog::backdrop {
+  background: transparent;
 }
 
 /* Print: a clean page for the menu / reservation confirmation. */
