@@ -31,7 +31,7 @@ warms from cream to candle-lit black as the day moves on, and a pinned scroll st
 
 | Role | Face | Why |
 |---|---|---|
-| Display / headings | **Fraunces** (variable: opsz, SOFT) | A "soft-serif" with generous, slightly wonky curves — warm and hand-made, yet authoritative enough for senior executives. High-contrast at large sizes, sturdy at small. |
+| Display / headings | **Fraunces** (variable: wght + SOFT; the opsz axis was dropped to cut the font payload from ~120 KB to ~60 KB, which took Home LCP from 3.0 s to 1.6 s on Lighthouse mobile) | A "soft-serif" with generous, slightly wonky curves — warm and hand-made, yet authoritative enough for senior executives. High-contrast at large sizes, sturdy at small. |
 | Body / UI | **Source Sans 3** | A humanist sans designed for legibility: open apertures, clear numerals (important for prices/phone/hours), plain at 18 px for older readers. |
 
 Self-hosted through `next/font/google` (downloaded at build time, served from our own origin, no runtime Google request).

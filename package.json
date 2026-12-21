@@ -13,7 +13,10 @@
     "images:verify": "node scripts/verify-images.mjs",
     "audit:a11y": "node scripts/audit-axe.mjs",
     "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "test:leads": "node scripts/test-leads.mjs",
+    "test:payments": "node scripts/test-payments.mjs",
+    "test:ui": "node scripts/test-ui.mjs"
   },
   "engines": {
     "node": ">=20.9"
