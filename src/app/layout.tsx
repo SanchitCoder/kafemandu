@@ -14,7 +14,7 @@ import { pageMeta } from "@/lib/seo";
 import { Providers } from "@/providers/Providers";
 
 // Display: Fraunces (warm "soft-serif"). Body: Source Sans 3 (humanist, legible at 18px). Self-hosted by next/font.
-const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--font-fraunces", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT"], variable: "--font-fraunces", display: "swap" });
 const source = Source_Sans_3({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-source", display: "swap" });
 
 export const metadata: Metadata = {
